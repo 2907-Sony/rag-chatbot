@@ -24,7 +24,7 @@ const handleUpload = async() => {
     method: 'POST',
     body: formData
   })
-  const data = await response.json()
+  await response.json()
   setStatus("Uploaded successfully!")
 
 }
