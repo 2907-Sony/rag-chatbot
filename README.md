@@ -1,8 +1,8 @@
 # RAG Chatbot — Chat With Your PDFs
 
-Upload a PDF and ask questions about it. The chatbot finds the most relevant passages in the document and answers using only those, so it doesn't make things up.
+Upload a PDF and ask questions about it. The chatbot finds the most relevant passages in the document and answers using only those, to reduce made-up answers.
 
-**Live demo:** https://rag-chatbot-silk-iota.vercel.app
+**Live demo:** https://rag-chatbot-nine-eta.vercel.app
 
 ## What it does
 
