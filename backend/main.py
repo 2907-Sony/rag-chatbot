@@ -20,6 +20,7 @@ app.add_middleware(
 
 @app.post("/upload")
 def upload_file(file: UploadFile = File()):
+    os.makedirs("data", exist_ok=True)
     file_path = f"data/{file.filename}"
     with open(file_path, "wb") as f:
         shutil.copyfileobj(file.file, f)
