@@ -26,7 +26,7 @@ def chat(question):
 
     context = "\n\n".join([doc.page_content for doc in docs])  # smooshes chunks to context string
 
-    llm = ChatGoogleGenerativeAI(model="gemini-3.6-flash", max_retries=3)
+    llm = ChatGoogleGenerativeAI(model="gemini-3.6-flash", max_retries=1)
     
     prompt = ChatPromptTemplate.from_template("""
     You are a helpful assistant.
