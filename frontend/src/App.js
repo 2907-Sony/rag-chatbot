@@ -30,18 +30,24 @@ const handleUpload = async() => {
 }
 
 
-const handleChat = async() => {
-  if(!question){
-    return
-  }
+const handleChat = async () => {
+  if (!question) return
   setAnswer("Thinking......")
-  const response = await fetch(`${process.env.REACT_APP_API_URL}/chat`, {
-    method: 'POST',
-    headers: {"Content-Type": "application/json"},
-    body: JSON.stringify({ question: question })
-  })
-  const data = await response.json()
-  setAnswer(data.answer)
+  try {
+    const response = await fetch(`${process.env.REACT_APP_API_URL}/chat`, {
+      method: 'POST',
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ question: question })
+    })
+    if (!response.ok) {
+      setAnswer("The AI is busy right now. Please try again in a minute.")
+      return
+    }
+    const data = await response.json()
+    setAnswer(data.answer)
+  } catch (error) {
+    setAnswer("Couldn't reach the server. Try again in a minute.")
+  }
 }
 
   return (
